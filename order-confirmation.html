@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+</head>
+<body>
+    <style>
+    /* Simple Navbar Styles */
+    .simple-header {
+        background-color: #fff;
+        padding: 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border-bottom: 1px solid #eee;
+    }
+    
+    .simple-header .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .navbar-left {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .navbar-left .logo img {
+        max-width: 150px;
+        height: auto;
+    }
+    
+    .nav-links-simple {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .nav-links-simple a {
+        text-decoration: none;
+        color: #333;
+        font-size: 16px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .nav-links-simple a:hover {
+        color: #ff6f61;
+    }
+    
+    .logout-btn {
+        background-color: #f28955;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .logout-btn:hover {
+        background-color: #ec8532f4;
+    }
+    
+    /* Confirmation Section Styles */
+    .confirmation-section {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background-color: #f5f5f5;
+    }
+    
+    .confirmation-box {
+        background: white;
+        padding: 60px 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+    }
+    
+    .confirmation-box i {
+        font-size: 80px;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+    
+    .confirmation-box h1 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 32px;
+    }
+    
+    .confirmation-box p {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .confirmation-box .btn {
+        background-color: #f07f52;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+    
+    .confirmation-box .btn:hover {
+        background-color: #ff4d41;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .simple-header .container {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .navbar-left {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .nav-links-simple {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .logout-btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+    }
+    </style>
+    
+    <!-- Simple Header with Navbar -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="index.html" class="logo">
+                    <img src="./img/Ziad.png" alt="Logo" />
+                </a>
+                <ul class="nav-links-simple">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <a href="#" class="logout-btn" id="logoutBtn">
+                Log out <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+   
+    <!-- Confirmation Section -->
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-box">
+                <i class="fas fa-check-circle"></i>
+                <h1>Order Confirmed!</h1>
+                <p>Thank you for your purchase. Your order has been placed successfully.</p>
+                <a href="index.html" class="btn">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Clear login status
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // Redirect to login page
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 500);
+        });
+        
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                // If not logged in, redirect to login page
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

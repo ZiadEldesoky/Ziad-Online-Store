@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+    <style>
+        /* Simple Navbar Styles */
+        .simple-header {
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .simple-header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .navbar-left .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+        
+        .nav-links-simple {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links-simple a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links-simple a:hover {
+            color: #ff6f61;
+        }
+        
+        .logout-btn {
+            background-color: #f28955;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logout-btn:hover {
+            background-color: #ec8532f4;
+        }
+
+        /* Product Details Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            padding-top: 80px; /* Space for fixed navbar */
+            min-height: 100vh;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 20px;
+        }
+
+        #product-details {
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+        }
+
+        #product-details h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        #product-details img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        #product-details img:hover {
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #ff6f61;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .old_price {
+            font-size: 1.3rem;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        #product-details button {
+            padding: 14px 32px;
+            background-color: #ff6f61;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        #product-details button:hover {
+            background-color: #ff4d41;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 77, 65, 0.3);
+        }
+
+        .back-button {
+            background-color: #6c757d;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .simple-header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .navbar-left {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-links-simple {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .logout-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            #product-details h1 {
+                font-size: 1.8rem;
+            }
+
+            #product-details {
+                padding: 20px;
+            }
+
+            body {
+                padding-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Header with Navbar -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="index.html" class="logo">
+                    <img src="./img/Ziad.png" alt="Logo" />
+                </a>
+                <ul class="nav-links-simple">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <a href="#" class="logout-btn" id="logoutBtn">
+                Log out <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Product Details Section -->
+    <div class="product-container">
+        <div id="product-details">
+            <!-- Product details will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const productDetails = JSON.parse(localStorage.getItem('selectedProduct'));
+            
+            if (productDetails) {
+                const productContainer = document.getElementById('product-details');
+                
+                productContainer.innerHTML = `
+                    <h1>${productDetails.name}</h1>
+                    <img src="${productDetails.img}" alt="${productDetails.name}">
+                    <p class="price">$${productDetails.price}</p>
+                    ${productDetails.old_price ? `<p class="old_price">$${productDetails.old_price}</p>` : ''}
+                    <p class="description">${productDetails.description || 'Experience premium quality with this amazing product. Built with the latest technology and designed for maximum performance and reliability.'}</p>
+                    <button onclick="addToCart(${productDetails.id}, this)">
+                        <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                    </button>
+                    <a href="index.html" class="back-button">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Shop
+                    </a>
+                `;
+            } else {
+                document.getElementById('product-details').innerHTML = `
+                    <h2>Product Not Found</h2>
+                    <p>Sorry, the product details could not be loaded.</p>
+                    <a href="index.html" class="back-button">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Shop
+                    </a>
+                `;
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Clear login status
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // Redirect to login page
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 500);
+        });
+
+        // Check if user is logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        if (isLoggedIn === 'true') {
+            logoutBtn.style.display = 'inline-flex';
+        } else {
+            logoutBtn.innerHTML = `Login <i class="fa-solid fa-right-to-bracket"></i>`;
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'login.html';
+            });
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./js/products.js"></script>
+    <script src="./js/swiper.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
